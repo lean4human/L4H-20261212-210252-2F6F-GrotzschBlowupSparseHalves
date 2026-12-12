@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-210252-2F6F-GrotzschBlowupSparseHalves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Every blow-up of the Grötzsch graph of order $n$ and minimum degree greater than $n/3$ has a sparse half.",
+          "title": "Sparse halves in Grötzsch graph blow-ups",
+          "value": "This resolves the remaining index-two deletion variant using the base graph's five-cycle symmetry."
+        },
+        "zh": {
+          "statement": "有 $n$ 个顶点且最小度大于 $n/3$ 的 Grötzsch 图吹胀图都有稀疏半集。",
+          "title": "Grötzsch 图吹胀图的稀疏半集",
+          "value": "使Grötzsch 图吹胀图的稀疏半集成为可独立核验的 Lean 命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "César Bispo",
+          "Walner Mendonça",
+          "Guilherme Oliveira Mota"
+        ],
+        "locator": "Section 5, pages 11 and 12, Lemma 5.3",
+        "path": "README.md",
+        "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+        "revision": "d3c2b04635d0132a55dbb9bf431b55e83cfd2787",
+        "sha256": "4fce982b77a529c6adb37acf81bc084089b4b360d3a115bee79c45764b52f269"
+      },
+      "state": "preparing",
+      "target_digest": "99662bbcffe99c49a2686f854d84788743928ee09d854bf86c769ddae57342a3"
+    }
+  }
 }

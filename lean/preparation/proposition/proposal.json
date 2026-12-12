@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Grötzsch graph",
+      "id": "source-claim",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : ℕ), 2 ≤ i →\n    ∀ (dY dR : Bool) (f : Fin n → VegaVertex i), VegaBlowup G dY dR f →\n      OneThirdMinimumDegree G →\n      i = 2 → dY = true → dR = true → HasSparseHalf G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d3c2b04635d0132a55dbb9bf431b55e83cfd2787",
+  "reading": {
+    "en": {
+      "contribution": "This resolves the remaining index-two deletion variant using the base graph's five-cycle symmetry.",
+      "credit": "César Bispo, Walner Mendonça and Guilherme Oliveira Mota, Sparse halves above one third, December 2026 preprint.",
+      "motivation": "This resolves the remaining index-two deletion variant using the base graph's five-cycle symmetry.",
+      "statement": "Every blow-up of the Grötzsch graph of order $n$ and minimum degree greater than $n/3$ has a sparse half.",
+      "title": "Sparse halves in Grötzsch graph blow-ups"
+    },
+    "zh": {
+      "contribution": "形式化Grötzsch 图吹胀图的稀疏半集的完整陈述。",
+      "credit": "来源为所列固定版本。",
+      "motivation": "核验Grötzsch 图吹胀图的稀疏半集。",
+      "statement": "有 $n$ 个顶点且最小度大于 $n/3$ 的 Grötzsch 图吹胀图都有稀疏半集。",
+      "title": "Grötzsch 图吹胀图的稀疏半集"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210252-2F6F-GrotzschBlowupSparseHalves",
+  "review_scope": {
+    "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+    "correspondence": {
+      "conclusion": "Every blow-up of the Grötzsch graph of order $n$ and minimum degree greater than $n/3$ has a sparse half.",
+      "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+      "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+      "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+      "reviewer": "site-review-bqyqe1UOk_YisX3tphsaFWqDm4qhc6wHmjvJluaVYrY",
+      "scope": "This resolves the remaining index-two deletion variant using the base graph's five-cycle symmetry.",
+      "source_statement": "Read the quoted clause in Section 5, pages 11 and 12, Lemma 5.3 of the fixed edition."
+    },
+    "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+    "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+    "nonvacuity": "The variant deleting both designated vertices has a regular blow-up on twenty-nine vertices of degree ten.",
+    "preparer": "site-publication-d3c2b04635d0132a55dbb9bf431b55e83cfd2787",
+    "reviewer": "site-review-bqyqe1UOk_YisX3tphsaFWqDm4qhc6wHmjvJluaVYrY",
+    "source_sha256": "4fce982b77a529c6adb37acf81bc084089b4b360d3a115bee79c45764b52f269",
+    "target_digest": "99662bbcffe99c49a2686f854d84788743928ee09d854bf86c769ddae57342a3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Bispo",
+      "Walner Mendonça",
+      "Guilherme Oliveira Mota"
+    ],
+    "locator": "Section 5, pages 11 and 12, Lemma 5.3",
+    "path": "README.md",
+    "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+    "revision": "d3c2b04635d0132a55dbb9bf431b55e83cfd2787",
+    "sha256": "4fce982b77a529c6adb37acf81bc084089b4b360d3a115bee79c45764b52f269"
+  },
+  "source_digest": "4fce982b77a529c6adb37acf81bc084089b4b360d3a115bee79c45764b52f269",
+  "sources": {
+    "README.md": {
+      "sha256": "4fce982b77a529c6adb37acf81bc084089b4b360d3a115bee79c45764b52f269"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive VegaColor where\n  | red | blue | green\n  deriving DecidableEq\n\ninductive VegaVertex (i : ℕ) where\n  | red : Fin i → VegaVertex i\n  | blue : Fin i → VegaVertex i\n  | green : Fin (i - 1) → VegaVertex i\n  | cycleX : VegaColor → VegaVertex i\n  | cycleY : VegaColor → VegaVertex i\n  | apexX | apexY\n  deriving DecidableEq\n\ndef VegaForward {i : ℕ} : VegaVertex i → VegaVertex i → Prop\n  | .red j, .blue k => j.val ≤ k.val\n  | .blue k, .green l => k.val ≤ l.val\n  | .green l, .red j => l.val < j.val\n  | .red _, .cycleX c | .red _, .cycleY c => c = .red\n  | .blue _, .cycleX c | .blue _, .cycleY c => c = .blue\n  | .green _, .cycleX c | .green _, .cycleY c => c = .green\n  | .cycleX c, .cycleY d => c ≠ d\n  | .apexX, .cycleX _ | .apexY, .cycleY _ | .apexX, .apexY => True\n  | _, _ => False\n\ndef VegaAllowed {i : ℕ} (deleteY deleteRedZero : Bool) : VegaVertex i → Prop\n  | .apexY => deleteY = false\n  | .red j => deleteRedZero = false ∨ j.val ≠ 0\n  | _ => True\n\ndef VegaAdj {i : ℕ} (deleteY deleteRedZero : Bool) (u v : VegaVertex i) : Prop :=\n  VegaAllowed deleteY deleteRedZero u ∧ VegaAllowed deleteY deleteRedZero v ∧\n    (VegaForward u v ∨ VegaForward v u)\n\ndef HasSparseHalf {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ S : Finset (Fin n), S.card = n / 2 ∧\n    50 * (G.induce (↑S : Set (Fin n))).edgeSet.ncard ≤ n ^ 2\n\ndef VegaBlowup {n i : ℕ} (G : SimpleGraph (Fin n))\n    (deleteY deleteRedZero : Bool) (f : Fin n → VegaVertex i) : Prop :=\n  (∀ u, VegaAllowed deleteY deleteRedZero (f u)) ∧\n  (∀ v, VegaAllowed deleteY deleteRedZero v → ∃ u, f u = v) ∧\n  ∀ u v, G.Adj u v ↔ VegaAdj deleteY deleteRedZero (f u) (f v)\n\ndef OneThirdMinimumDegree {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ u, n < 3 * (G.neighborSet u).ncard\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (i : ℕ), 2 ≤ i →\n    ∀ (dY dR : Bool) (f : Fin n → VegaVertex i), VegaBlowup G dY dR f →\n      OneThirdMinimumDegree G →\n      i = 2 → dY = true → dR = true → HasSparseHalf G\n",
+    "state": "preparing",
+    "target_digest": "99662bbcffe99c49a2686f854d84788743928ee09d854bf86c769ddae57342a3"
+  },
+  "target_id": "proposition"
+}

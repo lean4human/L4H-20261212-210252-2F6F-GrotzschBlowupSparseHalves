@@ -24,6 +24,30 @@
           "value": "使Grötzsch 图吹胀图的稀疏半集成为可独立核验的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+        "correspondence": {
+          "conclusion": "Every blow-up of the Grötzsch graph of order $n$ and minimum degree greater than $n/3$ has a sparse half.",
+          "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+          "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+          "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+          "reviewer": "site-review-bqyqe1UOk_YisX3tphsaFWqDm4qhc6wHmjvJluaVYrY",
+          "scope": "This resolves the remaining index-two deletion variant using the base graph's five-cycle symmetry.",
+          "source_statement": "Read the quoted clause in Section 5, pages 11 and 12, Lemma 5.3 of the fixed edition."
+        },
+        "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+        "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+        "evidence": {
+          "audit_sha256": "2c9bd330eddc1bb525e116fc6de9c2cff3f8182a767ac9dfecadbf46f7ad1169",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f75cad41bb17ca86b37cc8143bb6a40f27038f6eccaa9a340973ee0fb0562d6e"
+        },
+        "nonvacuity": "The variant deleting both designated vertices has a regular blow-up on twenty-nine vertices of degree ten.",
+        "preparer": "site-publication-d3c2b04635d0132a55dbb9bf431b55e83cfd2787",
+        "reviewer": "site-review-bqyqe1UOk_YisX3tphsaFWqDm4qhc6wHmjvJluaVYrY",
+        "source_sha256": "4fce982b77a529c6adb37acf81bc084089b4b360d3a115bee79c45764b52f269",
+        "target_digest": "99662bbcffe99c49a2686f854d84788743928ee09d854bf86c769ddae57342a3"
+      },
       "source": {
         "authors": [
           "César Bispo",
@@ -36,7 +60,7 @@
         "revision": "d3c2b04635d0132a55dbb9bf431b55e83cfd2787",
         "sha256": "4fce982b77a529c6adb37acf81bc084089b4b360d3a115bee79c45764b52f269"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99662bbcffe99c49a2686f854d84788743928ee09d854bf86c769ddae57342a3"
     }
   }

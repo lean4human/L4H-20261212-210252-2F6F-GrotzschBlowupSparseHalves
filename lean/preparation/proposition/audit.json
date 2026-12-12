@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The construction can extend from a large pentagon class or from a minimum-size shadow class. Both are within the same target.",
+      "clause": "source-claim",
+      "conclusion": "The conclusion is the usual sparse-half existence statement for these blow-ups.",
+      "definitions": "The adjacency rules on the eleven retained labels give the Mycielski graph of the pentagon. Independent enumeration verified its twenty edges.",
+      "dependencies": "The proof uses the rotation symmetry from the labeled isomorphism and the shadow-class lower bound from Corollary four point six.",
+      "hypotheses": "The map is onto retained labels with exact adjacency, and the graph satisfies the strict degree condition.",
+      "nonvacuity": "The eleven retained classes admit nonempty blow-ups. The sparse conclusion is not part of the assumptions.",
+      "quantifiers": "The index is two and both specified deletions are required. All positive blow-up class allocations are allowed.",
+      "scope_and_credit": "The target states Lemma five point three. The mapping to Mycielski labels is supporting content that needs a separate inventory entry.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f75cad41bb17ca86b37cc8143bb6a40f27038f6eccaa9a340973ee0fb0562d6e",
+  "repository": "lean4human/L4H-20261212-210252-2F6F-GrotzschBlowupSparseHalves",
+  "reviewer_operation": "site-review-bqyqe1UOk_YisX3tphsaFWqDm4qhc6wHmjvJluaVYrY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed edition location, frozen manuscript and exact Lean target were independently compared. Both byte digests and the actual clause strings match. The conclusion is the usual sparse-half existence statement for these blow-ups. The target states Lemma five point three. The mapping to Mycielski labels is supporting content that needs a separate inventory entry. The source location is Section 5, pages 11 and 12, Lemma 5.3. The map is onto retained labels with exact adjacency, and the graph satisfies the strict degree condition.",
+  "source_digest": "4fce982b77a529c6adb37acf81bc084089b4b360d3a115bee79c45764b52f269",
+  "target_id": "proposition"
+}
